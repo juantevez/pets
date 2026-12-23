@@ -4,3 +4,5 @@ dist/
 contenido/
 .env
 fotos/
+.env.*
+!.env.example

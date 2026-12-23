@@ -5,7 +5,14 @@ import { CONTENIDO } from '../lib/fotos.mjs';
 import { crearS4, enParalelo } from '../lib/s4.mjs';
 
 const s4 = crearS4();
-const remotos = await s4.listar('web/');
+const remotos = await s4.listar('web/').catch((e) => {
+  // Error legible en el log de Amplify, sin mostrar las claves
+  const v = (n) => JSON.stringify(process.env[n]);
+  console.error(`No se pudo leer S4: ${e.$metadata?.httpStatusCode ?? 'sin respuesta'} ${e.name}: ${e.message}`);
+  console.error(`  S4_ENDPOINT=${v('S4_ENDPOINT')} S4_REGION=${v('S4_REGION')} S4_BUCKET=${v('S4_BUCKET')}`);
+  console.error(`  S4_ACCESS_KEY: ${process.env.S4_ACCESS_KEY.length} caracteres, S4_SECRET_KEY: ${process.env.S4_SECRET_KEY.length} caracteres`);
+  process.exit(1);
+});
 const vigentes = new Set();
 let bajados = 0;
 
