@@ -1,0 +1,49 @@
+@import "tailwindcss" source("./");
+
+/* Fredoka One tiene un solo peso: se declara para todo el rango así el navegador no inventa negritas */
+@font-face { font-family: "Fredoka One"; src: url("/fuentes/fredoka-one.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+@theme {
+  --font-titulo: "Fredoka One", system-ui, sans-serif;
+  --font-texto: "Fredoka One", system-ui, sans-serif;
+  --color-vereda: #e3e7e8;
+  --color-baldosa: #cdd4d6;
+  --color-asfalto: #20292d;
+  --color-gris: #4d5a60;
+  --color-chapa: #173a7a;
+  --color-cordon: #f4c430;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-vereda font-texto text-asfalto antialiased; }
+  h1, h2 { @apply font-titulo font-bold tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--color-chapa); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  /* Chapa de calle porteña: identifica a cada mascota y su barrio */
+  .chapa { @apply inline-block rounded-[3px] bg-chapa px-4 py-2 font-titulo text-white; box-shadow: inset 0 0 0 3px var(--color-chapa), inset 0 0 0 4px #fff; }
+  .chapa b { @apply block text-2xl leading-tight font-bold; }
+  .chapa span { @apply block text-base leading-snug; }
+
+  /* Filas justificadas: cada foto ocupa ancho según su proporción, sin recortes */
+  .filas { @apply flex flex-wrap gap-3 sm:gap-4; --alto: 170px; }
+  .filas > * { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--alto)); max-width: 100%; }
+  .filas img { @apply block w-full bg-baldosa; aspect-ratio: var(--r); }
+  @media (min-width: 40rem) { .filas { --alto: 280px; } .filas > * { max-width: calc(var(--r) * var(--alto) * 1.6); } }
+  @media (min-width: 64rem) { .filas { --alto: 360px; } }
+
+  .boton { @apply inline-flex min-h-12 items-center rounded-[3px] bg-cordon px-6 py-3 font-semibold text-asfalto transition-colors hover:bg-white; }
+  .enlace { @apply inline-flex min-h-11 items-center underline decoration-2 underline-offset-4 hover:decoration-cordon; }
+
+  dialog.contacto { @apply m-auto w-[min(26rem,calc(100vw-2rem))] rounded-[3px] border-t-[12px] border-cordon bg-asfalto p-6 pt-3 text-white sm:p-8 sm:pt-4; }
+  dialog.contacto::backdrop { background: rgb(32 41 45 / 0.7); }
+  dialog.contacto .cerrar { @apply -mr-3 min-h-11 min-w-11 cursor-pointer text-xl hover:text-cordon; }
+  dialog.contacto :focus-visible { outline-color: var(--color-cordon); }
+
+  dialog.visor { @apply m-0 h-dvh max-h-none w-screen max-w-none bg-asfalto text-white; }
+  dialog.visor button { @apply min-h-12 min-w-12 px-4 font-semibold hover:text-cordon; }
+  dialog.visor :focus-visible { outline-color: var(--color-cordon); outline-offset: -4px; }
+}

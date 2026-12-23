@@ -1,0 +1,25 @@
+{
+  "name": "mascotas-urbanas",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "album": "node scripts/album.mjs",
+    "traer": "node scripts/traer.mjs",
+    "build": "node scripts/build.mjs && tailwindcss -i src/estilos.css -o dist/estilos.css --minify",
+    "ver": "npm run build && node scripts/servir.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1196.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "sharp": "^0.35.6"
+  }
+}
