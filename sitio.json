@@ -2,5 +2,31 @@
   "nombre": "Mascotas urbanas",
   "url": "https://pets.amplify.app",
   "whatsapp": "541157968160",
-  "instagram": "loki_el_mestizo"
+  "instagram": "loki_el_mestizo",
+  "servicios": [
+    {
+      "nombre": "Digital",
+      "detalle": [
+        "Una sesión de fotos",
+        "10 fotos digitales editadas"
+      ]
+    },
+    {
+      "nombre": "Digital + copia",
+      "detalle": [
+        "Una sesión de fotos",
+        "10 fotos digitales editadas",
+        "1 copia impresa de 20×30 cm"
+      ]
+    },
+    {
+      "nombre": "Dos sesiones",
+      "detalle": [
+        "Dos sesiones de fotos",
+        "20 fotos digitales editadas",
+        "1 copia impresa de 20×30 cm"
+      ],
+      "destacado": "El más completo"
+    }
+  ]
 }

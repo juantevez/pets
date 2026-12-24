@@ -35,6 +35,10 @@
   @media (min-width: 40rem) { .filas { --alto: 280px; } .filas > * { max-width: calc(var(--r) * var(--alto) * 1.6); } }
   @media (min-width: 64rem) { .filas { --alto: 360px; } }
 
+  .servicio { @apply relative flex flex-col rounded-[3px] bg-white p-6 sm:p-8; }
+  .servicio-destacado { box-shadow: inset 0 0 0 4px var(--color-chapa); }
+  .servicio-etiqueta { @apply absolute -top-3 left-6 rounded-[3px] bg-chapa px-3 py-1 text-sm text-white; }
+
   .boton { @apply inline-flex min-h-12 items-center rounded-[3px] bg-cordon px-6 py-3 font-semibold text-asfalto transition-colors hover:bg-white; }
   .enlace { @apply inline-flex min-h-11 items-center underline decoration-2 underline-offset-4 hover:decoration-cordon; }
 

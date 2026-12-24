@@ -34,6 +34,7 @@ ${og ? `<meta property="og:image" content="${esc(sitio.url + og)}">` : ''}
 <header class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-2 sm:px-8">
   <a href="/" class="inline-flex min-h-11 items-center font-titulo text-xl font-bold">${esc(sitio.nombre)}</a>
   <nav aria-label="Principal" class="flex gap-5">
+    <a class="enlace no-underline hover:underline" href="/#servicios">Servicios</a>
     <a class="enlace no-underline hover:underline" href="/#albumes">Álbumes</a>
     <a class="enlace no-underline hover:underline" href="/#copias">Copias</a>
     <button type="button" data-contacto class="enlace cursor-pointer no-underline hover:underline">Contacto</button>
@@ -62,17 +63,30 @@ ${script}
 export function inicio(sitio, albumes) {
   const [a] = albumes;
   const t = a && tapa(a);
+  const c = sitio.collage;
+  const servicios = sitio.servicios ?? [];
   const cuerpo = `
 <section>
-  ${a ? `<a href="/album/${a.slug}/" class="relative block border-b-[12px] border-cordon">
-    ${foto(a, t, { alt: donde(a), sizes: '100vw', carga: 'ya', clase: 'h-[58svh] w-full bg-baldosa object-cover sm:h-[66svh]' })}
-    <span class="absolute inset-x-0 bottom-5 mx-auto block max-w-7xl px-4 sm:bottom-8 sm:px-8">${chapa(a, 'span')}</span>
-  </a>` : ''}
+  <div class="border-b-[12px] border-cordon bg-asfalto">
+    <img src="/collage-m.webp" srcset="/collage-m.webp 1000w, /collage-g.webp ${c.w}w" sizes="100vw" width="${c.w}" height="${c.h}" alt="Collage de retratos de perros y gatos" fetchpriority="high" class="mx-auto block h-auto w-full max-w-[1800px]">
+  </div>
   <div class="mx-auto grid max-w-7xl gap-x-12 gap-y-5 px-4 py-10 sm:px-8 lg:grid-cols-[3fr_2fr] lg:items-end lg:py-14">
-    <h1 class="text-5xl leading-[0.98] sm:text-7xl">Retratos de perros y gatos en su propio barrio</h1>
-    <p class="max-w-prose text-lg leading-relaxed text-gris">Voy hasta la vereda, la plaza o el balcón donde tu mascota está cómoda. Las fotos salen de una cámara réflex y terminan impresas, en tu casa.</p>
+    <h1 class="text-5xl leading-[0.98] sm:text-7xl">Fotos de tu mascota para guardar en familia</h1>
+    <p class="max-w-prose text-lg leading-relaxed text-gris">Hago fotografía profesional de perros y gatos. Voy hasta la vereda, la plaza o el patio donde tu mascota está cómoda, y si quieren, la familia sale en la foto también. Te quedan recuerdos para mirar en el celular o colgar en la pared.</p>
   </div>
 </section>
+${servicios.length ? `<section id="servicios" class="mx-auto max-w-7xl scroll-mt-4 px-4 py-12 sm:px-8">
+  <h2 class="text-4xl">Servicios</h2>
+  <ul class="mt-8 grid gap-5 md:grid-cols-3">
+    ${servicios.map((s) => `<li class="servicio${s.destacado ? ' servicio-destacado' : ''}">
+      ${s.destacado ? `<p class="servicio-etiqueta">${esc(s.destacado)}</p>` : ''}
+      <h3 class="text-3xl">${esc(s.nombre)}</h3>
+      <ul class="mt-4 grow space-y-2 text-lg">${s.detalle.map((d) => `<li class="flex gap-3"><span aria-hidden="true" class="text-chapa">●</span>${esc(d)}</li>`).join('')}</ul>
+      <a class="boton mt-6 justify-center" href="${esc(wa(sitio, `¡Hola! Quiero consultar por el servicio "${s.nombre}" (${s.detalle.join(', ').toLowerCase()}). Estoy en `))}" target="_blank" rel="noopener">Pedir presupuesto</a>
+    </li>`).join('\n')}
+  </ul>
+  <p class="mt-6 max-w-prose text-lg text-gris">El precio depende de la zona: no es lo mismo una sesión a la vuelta de casa que en Capital. Escribime por WhatsApp, contame dónde están y te paso el presupuesto.</p>
+</section>` : ''}
 <section id="albumes" class="mx-auto max-w-7xl scroll-mt-4 px-4 py-12 sm:px-8">
   <h2 class="text-4xl">Álbumes</h2>
   ${albumes.length ? `<ul class="filas mt-8">
@@ -95,7 +109,7 @@ export function inicio(sitio, albumes) {
     </div>`; })() : ''}
   </div>
 </section>`;
-  return pagina({ sitio, titulo: `${sitio.nombre}: retratos de perros y gatos`, descripcion: 'Fotografía de mascotas en su barrio y copias impresas de 20×30 cm.', camino: '/', og: a && `/fotos/${a.slug}/${a.portada}-og.jpg`, cuerpo });
+  return pagina({ sitio, titulo: `${sitio.nombre}: retratos de perros y gatos`, descripcion: 'Fotografía profesional de perros y gatos a domicilio, para guardar en familia: fotos digitales y copias impresas de 20×30 cm.', camino: '/', og: '/collage-og.jpg', cuerpo });
 }
 
 export function album(sitio, a, otro) {

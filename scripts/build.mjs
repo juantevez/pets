@@ -1,5 +1,6 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
 import { CONTENIDO } from '../lib/fotos.mjs';
 import { album, inicio, noEncontrada } from '../src/plantillas.mjs';
 
@@ -20,6 +21,13 @@ await rm('dist', { recursive: true, force: true });
 await mkdir('dist/fuentes', { recursive: true });
 await cp('fredoka-one-font/FredokaOne-nRd1V.ttf', 'dist/fuentes/fredoka-one.ttf');
 await cp('src/visor.js', 'dist/visor.js');
+// Collage de portada: dos tamaños en WebP y la miniatura para compartir (sharp descarta los metadatos)
+const collage = sharp('src/collage.jpg').rotate();
+const { width: cw, height: ch } = await collage.clone().toBuffer({ resolveWithObject: true }).then((r) => r.info);
+await collage.clone().resize({ width: 2400, withoutEnlargement: true }).webp({ quality: 80 }).toFile('dist/collage-g.webp');
+await collage.clone().resize({ width: 1000 }).webp({ quality: 76 }).toFile('dist/collage-m.webp');
+await collage.clone().resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile('dist/collage-og.jpg');
+sitio.collage = { w: Math.min(cw, 2400), h: Math.round(ch * Math.min(cw, 2400) / cw) };
 await writeFile('dist/icono.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#173a7a"/><g fill="#fff"><ellipse cx="16" cy="21" rx="6" ry="5"/><circle cx="8" cy="14" r="2.6"/><circle cx="13" cy="9" r="2.8"/><circle cx="19" cy="9" r="2.8"/><circle cx="24" cy="14" r="2.6"/></g></svg>');
 
 for (const [i, a] of albumes.entries()) {
