@@ -4,7 +4,7 @@ const wa = (sitio, texto) => `https://wa.me/${sitio.whatsapp}?text=${encodeURICo
 const ruta = (a, id, t) => `/fotos/${a.slug}/${id}-${t}.webp`;
 const nFotos = (a) => `${a.fotos.length} ${a.fotos.length === 1 ? 'foto' : 'fotos'}`;
 const tapa = (a) => a.fotos.find((f) => f.id === a.portada) ?? a.fotos[0];
-const donde = (a) => (a.barrio ? `${a.titulo}, en ${a.barrio}` : a.titulo);
+const donde = (a) => (a.barrio ? `${a.titulo} de ${a.barrio}` : a.titulo);
 const chapa = (a, etiqueta = 'p') => `<${etiqueta} class="chapa"><b>${esc(a.titulo)}</b>${a.barrio ? `<span>${esc(a.barrio)}</span>` : ''}</${etiqueta}>`;
 
 function foto(a, f, { alt, sizes, carga = 'lazy', clase = '' }) {
