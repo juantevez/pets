@@ -6,3 +6,4 @@ contenido/
 fotos/
 .env.*
 !.env.example
+qr/

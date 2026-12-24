@@ -71,8 +71,8 @@ export function inicio(sitio, albumes) {
     <img src="/collage-m.webp" srcset="/collage-m.webp 1000w, /collage-g.webp ${c.w}w" sizes="100vw" width="${c.w}" height="${c.h}" alt="Collage de retratos de perros y gatos" fetchpriority="high" class="mx-auto block h-auto w-full max-w-[1800px]">
   </div>
   <div class="mx-auto grid max-w-7xl gap-x-12 gap-y-5 px-4 py-10 sm:px-8 lg:grid-cols-[3fr_2fr] lg:items-end lg:py-14">
-    <h1 class="text-5xl leading-[0.98] sm:text-7xl">Fotos de tu mascota para guardar en familia</h1>
-    <p class="max-w-prose text-lg leading-relaxed text-gris">Hago fotografía profesional de perros y gatos. Voy hasta la vereda, la plaza o el patio donde tu mascota está cómoda, y si quieren, la familia sale en la foto también. Te quedan recuerdos para mirar en el celular o colgar en la pared.</p>
+    <h1 class="text-5xl leading-[0.98] sm:text-7xl">Fotos profesionales de tu mascota, para tenerla siempre presente</h1>
+    <p class="max-w-prose text-lg leading-relaxed text-gris">Con mi cámara réflex y cuatro lentes saco desde retratos bien de cerca hasta fotos en plena carrera. Voy a tu casa, a la vereda o a la plaza, donde tu perro o gato esté más cómodo, y llevo juguetes para sacar fotos divertidas. Si quieren, la familia sale en la foto también. Te quedan recuerdos para enmarcar en la pared o la mesa de luz, o para pegar en la puerta de la heladera.</p>
   </div>
 </section>
 ${servicios.length ? `<section id="servicios" class="mx-auto max-w-7xl scroll-mt-4 px-4 py-12 sm:px-8">
